@@ -26,6 +26,9 @@ async function getModel() {
       env.allowRemoteModels = false;
       env.allowLocalModels = true;
       env.localModelPath = import.meta.env.BASE_URL + "ml-models/";
+      if (!env.backends.onnx.wasm) {
+        throw Error("ONNX WebAssembly is unavailable in this browser.");
+      }
       env.backends.onnx.wasm.wasmPaths =
         import.meta.env.BASE_URL + "ml-runtime/";
       const model = await pipeline("token-classification", "prooflab-gec", {
