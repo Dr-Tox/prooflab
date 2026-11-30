@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { analyze, initialize } from "./engine";
+import { checkWithLocalMl } from "./mlEngine";
 import {
   captureCaret,
   restoreCaret,
@@ -53,6 +54,9 @@ export default function App() {
     [rules, setRules] = useState<Record<string, string>>({}),
     [config, setConfig] = useState<Record<string, boolean | null>>({}),
     [issues, setIssues] = useState<Issue[]>([]),
+    [mlIssues, setMlIssues] = useState<Issue[]>([]),
+    [mlChecking, setMlChecking] = useState(false),
+    [mlStatus, setMlStatus] = useState(""),
     [analysisRevision, setAnalysisRevision] = useState(0),
     [diagnostics, setDiagnostics] = useState<EngineDiagnostics>(),
     [enginePhase, setEnginePhase] =
@@ -84,6 +88,8 @@ export default function App() {
     ++revision.current;
     setAnalysisRevision(revision.current);
     setIssues([]);
+    setMlIssues([]);
+    setMlStatus("");
     setIgnored([]);
     setSelected(null);
   }
@@ -290,6 +296,28 @@ export default function App() {
       setNotice((e as Error).message);
     }
   }
+  async function runLocalMl() {
+    const current = revision.current;
+    if (!text.trim() || mlChecking) return;
+    setMlChecking(true);
+    setMlIssues([]);
+    setMlStatus("Loading local model and checking text… First use downloads about 130 MB.");
+    try {
+      const result = await checkWithLocalMl(
+        text, current, issues, words, settings.ignoredWords
+      );
+      if (current !== revision.current) return;
+      setMlIssues(result.issues);
+      setMlStatus(
+        `Local ML checked ${result.checked} sentences; ${result.issues.length} additional suggestions. Harper remains active.`
+      );
+    } catch (error) {
+      if (current === revision.current)
+        setMlStatus((error as Error).message);
+    } finally {
+      setMlChecking(false);
+    }
+  }
   function update(patch: Partial<Settings>) {
     setSettings((s) => ({ ...s, ...patch }));
   }
@@ -302,7 +330,7 @@ export default function App() {
     setWords((v) => [...new Set([...v, word])]);
     setNewWord("");
   }
-  const active = issues.filter((i) => !ignored.includes(i.id)),
+  const active = [...issues, ...mlIssues].filter((i) => !ignored.includes(i.id)),
     visible = active.filter((i) => filter === "All" || i.category === filter),
     chosen = active.find((i) => i.id === selected);
   const marks: React.ReactNode[] = [];
@@ -419,6 +447,16 @@ export default function App() {
               <span className="dot" />
               {enginePhase === "ready" && busy ? "Checking locally…" : status}
             </p>
+            <button
+              className="focus-toggle"
+              type="button"
+              disabled={mlChecking || !text.trim()}
+              onClick={() => void runLocalMl()}
+              title="Optional local ML: first use downloads about 130 MB of same-origin assets. Manuscripts never leave this device."
+            >
+              {mlChecking ? "ML checking…" : "Check with local ML"}
+            </button>
+            {mlStatus && <span className="muted" role="status">{mlStatus}</span>}
             <button
               className="focus-toggle"
               aria-pressed={focusMode}
