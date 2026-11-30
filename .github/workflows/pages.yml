@@ -19,6 +19,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: .prooflab-ml-cache
+          key: prooflab-gector-base-ff9abe8
       - run: npm run format:check
       - run: npm test
       - name: Measure development and regression corpus
@@ -30,6 +34,8 @@ jobs:
       - name: Check v3 scientific paragraphs
         run: npm run benchmark:v3
       - run: npm run build
+      - name: Stage opt-in model assets (not included in PWA precache)
+        run: node scripts/stage-ml-model.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
@@ -42,6 +48,8 @@ jobs:
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run build
+      - name: Stage opt-in model for repository path
+        run: node scripts/stage-ml-model.mjs
       - name: Test repository-path deployment
         env:
           PROOFLAB_BASE_PATH: /${{ github.event.repository.name }}/
