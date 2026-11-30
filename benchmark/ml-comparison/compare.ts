@@ -36,7 +36,7 @@ function spans(sentence: string, base: number, tokens: P[]): ModelTokenPredictio
 }
 function scores(c: C, issues: Issue[]) {
   const actionable = issues.filter((i) => i.replacements.length > 0);
-  const at = c.target ? c.text.indexOf(c.target) : -1;
+  const at = c.target ? c.text.lastIndexOf(c.target) : -1;
   if (c.target && at < 0) throw Error("Missing reference target for " + c.id);
   return {
     detected: at >= 0 && issues.some((i) => i.start < at + c.target.length && i.end > at),
