@@ -1,6 +1,6 @@
 # ProofLab
 
-Private English and scientific proofreading, entirely in your browser. React, TypeScript, Vite, Tailwind CSS, Harper WebAssembly, and IndexedDB. No AI models, remote grammar services, accounts, analytics, or cloud document storage.
+Private English and scientific proofreading, entirely in your browser. React, TypeScript, Vite, Tailwind CSS, Harper WebAssembly, and IndexedDB. No remote grammar services, accounts, analytics, or cloud document storage. An optional experimental on-device GECToR model runs without transmitting manuscript text.
 
 ## Develop
 
@@ -31,6 +31,10 @@ Desktop uses a two-column manuscript/review layout; **Focus mode** collapses sug
 Undo: Ctrl/⌘+Z. Redo: Ctrl/⌘+Shift+Z or Ctrl+Y. Bold/italic and correction transactions preserve supported inline formatting. All controls remain keyboard reachable. Local document saving remains opt-in; manuscript content is not part of release metadata or the offline asset cache.
 
 Production builds emit `release.json` with version, Harper version and the GitHub Actions commit SHA, for checking the actual Pages release. Local builds identify their commit as `local` unless `GITHUB_SHA` is supplied.
+
+## Experimental opt-in local ML (v3.2 beta)
+
+The **Check with local ML** control runs only when clicked and requires a one-time ~130 MB download from the same GitHub Pages origin. No manuscript text, predictions or edits are sent to third parties. The Apache-2.0 GECToR ONNX candidate runs in a dedicated browser worker; the Harper worker, rules, profiles, dictionaries, manual accept, formatting and Undo/Redo remain authoritative. ML produces only conservative isolated token replacements after exact-span and scientific-safety checks; uncertain edits are dropped. The mode may be slow or unavailable on some browsers/devices; standard proofreading works independently. iPhone/Safari compatibility is not yet verified and must pass device-specific tests before a full release. The optional model files are not included in the initial offline precache but may be retained by the browser after first use. Browser storage limits may prevent caching. See THIRD_PARTY_NOTICES.md and PRIVACY.md.
 
 ## Features
 

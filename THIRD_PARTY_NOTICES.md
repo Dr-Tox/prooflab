@@ -7,3 +7,9 @@ React/React DOM, Vite, Tailwind CSS, idb, Workbox, and their transitive dependen
 Harper API/license verification uses the published package metadata, LICENSE, and `dist/*.d.ts`. Upstream documentation: https://writewithharper.com/docs/harperjs/introduction . No upstream documentation or external resources are fetched at application runtime.
 
 The build generates `public/licenses/THIRD_PARTY_LICENSES.txt` from installed package licenses and includes it in the deployed static site and offline cache. `scripts/licenses.mjs` runs locally without network access.
+
+## Optional GECToR local ML experiment (v3.2 beta)
+
+The optional model is based on [Meyssa/gector-base-2020](https://huggingface.co/Meyssa/gector-base-2020), which lists the model and ONNX conversion as Apache-2.0; original GECToR research by Omelianchuk et al. and implementation attributed to Grammarly. It is downloaded by the GitHub Actions build from a pinned repository revision and served as static same-origin assets. Model provenance and training-data restrictions must be reviewed before declaring the experiment suitable for broad commercial redistribution. No model weights are committed to the ProofLab Git repository.
+
+[Transformers.js](https://github.com/huggingface/transformers.js) and its ONNX Runtime dependency run the model in the browser and are installed through a pinned npm lockfile. Distribute third-party license notices as required by their respective licenses.

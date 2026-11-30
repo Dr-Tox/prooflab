@@ -2,9 +2,9 @@
 
 ## Data and connections
 
-ProofLab has no remote proofreading, AI models, authentication, synchronization, analytics, advertising, crash reporting, or telemetry. All document analysis runs in a browser worker using bundled Harper WebAssembly. User document content is never intentionally transmitted by application code, placed in URLs, logged to a remote endpoint, or included in service worker caches.
+ProofLab has no remote proofreading, remote AI inference, authentication, synchronization, analytics, advertising, crash reporting, or telemetry. The experimental opt-in GECToR model performs inference exclusively in a browser worker after the user clicks Check with local ML. The ONNX weights and WebAssembly runtime are served from the same origin, not a runtime CDN; no manuscript content is uploaded. All document analysis runs in a browser worker using bundled Harper WebAssembly. User document content is never intentionally transmitted by application code, placed in URLs, logged to a remote endpoint, or included in service worker caches.
 
-Initial loading and later application update checks request static assets from the hosting origin. The host can see ordinary HTTP metadata such as IP address, request time, and browser headers. The grammar binary is approximately 20.4 MB uncompressed. No external fonts, CDN scripts, or remote model files are loaded.
+Initial loading and later application update checks request static assets from the hosting origin. The host can see ordinary HTTP metadata such as IP address, request time, and browser headers. The grammar binary is approximately 20.4 MB uncompressed. No external fonts or CDN scripts are loaded. Optional ML weights are stored as same-origin static assets and requested only on explicit user action.
 
 The production HTML sets `default-src 'none'`, same-origin script/style/image/font/manifest sources, `connect-src 'self'`, and `worker-src 'self' blob:`. WebAssembly compilation requires `'wasm-unsafe-eval'`; arbitrary JavaScript evaluation is not enabled. Forms, plugins, and base-URL changes are disabled. A no-referrer policy prevents document URLs from being sent as referrers. The application never contains document content in its own URL.
 
@@ -18,7 +18,7 @@ Same-origin connections permit static assets and service worker update checks. T
 - Document and undo history: memory only by default.
 - Optional local saving: document plain text in IndexedDB only after the user checks the consent option in Settings. Disable it to delete the saved copy. Wait for the “Local changes saved” status before closing/reloading; storage operations are asynchronous. Clear your browser's site data to delete all settings, dictionaries, documents, and caches.
 - Clipboard and exported dictionary files: only when explicitly requested; the operating system or user then controls them.
-- Static assets: Cache Storage managed by the service worker. Documents are never part of the precache.
+- Static assets: Cache Storage managed by the service worker. Documents are never part of the precache. The optional ML ONNX model (~130 MB) is not precached, but may be cached separately after an explicit local ML check; clearing site data deletes it.
 
 Local storage is not encrypted. Other people using the same browser profile may see it. Storage can be unavailable, cleared, or evicted. Do not treat local saving as a backup. Clearing the editor is undoable and does not securely erase RAM or operating-system copies. Disabling document saving removes the app's IndexedDB copy, not forensic traces.
 

@@ -875,7 +875,8 @@ footer > span:first-child {
   color: #475569;
   font-size: 12px;
 }
-.focus-toggle {
+.focus-toggle,
+.ml-toggle {
   font-size: 12px;
 }
 .focus-toggle[aria-pressed="true"] {
