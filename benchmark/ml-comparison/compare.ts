@@ -8,7 +8,7 @@ import { Proofreader } from "../../src/proofreader";
 import { defaults, seedWords, applyCorrection, type Issue } from "../../src/model";
 import { safeMlIssues, type ModelTokenPrediction } from "../../src/mlPolicy";
 
-type C = { id: string; group: string; text: string; expected: string; target: string; kind: "positive" | "control" };
+type C = { id: string; group: string; text: string; expected: string; target: string; kind: "positive" | "control"; targetStart?: number };
 type P = { entity: string; score: number; index?: number; word?: string };
 const cases: C[] = JSON.parse(readFileSync("benchmark/ml-comparison/cases.json", "utf8"));
 const revision = 42, settings = defaults();
@@ -36,8 +36,8 @@ function spans(sentence: string, base: number, tokens: P[]): ModelTokenPredictio
 }
 function scores(c: C, issues: Issue[]) {
   const actionable = issues.filter((i) => i.replacements.length > 0);
-  const at = c.target ? c.text.lastIndexOf(c.target) : -1;
-  if (c.target && at < 0) throw Error("Missing reference target for " + c.id);
+  const at = c.target ? (c.targetStart ?? c.text.indexOf(c.target)) : -1;
+  if (c.target && (at < 0 || c.text.slice(at, at + c.target.length) !== c.target)) throw Error("Invalid reference target for " + c.id);
   return {
     detected: at >= 0 && issues.some((i) => i.start < at + c.target.length && i.end > at),
     correctSingleEdit: c.kind === "positive" && actionable.some((i) =>
