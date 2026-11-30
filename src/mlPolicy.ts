@@ -31,7 +31,7 @@ export function safeMlIssues(
   for (const p of predictions) {
     if (!Number.isInteger(p.start) || !Number.isInteger(p.end) ||
         p.start < 0 || p.end > text.length || p.start >= p.end ||
-        !Number.isFinite(p.score) || p.score < 0.985) continue;
+        !Number.isFinite(p.score) || p.score < 0.95) continue;
     const original = text.slice(p.start, p.end);
     if (!word.test(original) || protectedWords.test(original) ||
         around.test(text[p.start - 1] ?? "") ||
