@@ -78,6 +78,25 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,wasm,txt}"],
         maximumFileSizeToCacheInBytes: 30000000,
         cleanupOutdatedCaches: true,
+        // Optional ML weights are never precached and download only after a click.
+        runtimeCaching: [
+          {
+            urlPattern: /\/ml-models\//,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "prooflab-optional-ml-model",
+              expiration: { maxEntries: 16 },
+            },
+          },
+          {
+            urlPattern: /\/ml-runtime\//,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "prooflab-optional-ml-runtime",
+              expiration: { maxEntries: 16 },
+            },
+          },
+        ],
       },
     }),
   ],
