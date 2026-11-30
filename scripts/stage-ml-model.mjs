@@ -28,14 +28,29 @@ for (const name of files) {
   await mkdir(dirname(source), { recursive: true });
   let valid = false;
   try {
-    valid = (await stat(source)).size > (name.endsWith(".onnx") ? 100_000_000 : 10);
-  } catch { /* not cached */ }
+    valid =
+      (await stat(source)).size > (name.endsWith(".onnx") ? 100_000_000 : 10);
+  } catch {
+    /* not cached */
+  }
   if (!valid) {
-    const url = 'https://huggingface.co/' + MODEL_REPO +
-      '/resolve/' + MODEL_REV + '/' + name + '?download=true';
+    const url =
+      "https://huggingface.co/" +
+      MODEL_REPO +
+      "/resolve/" +
+      MODEL_REV +
+      "/" +
+      name +
+      "?download=true";
     const reply = await fetch(url);
-    if (!reply.ok || !reply.body || (reply.headers.get("content-type") ?? "").includes("text/html"))
-      throw Error("ML model asset unavailable: " + name + " (" + reply.status + ")");
+    if (
+      !reply.ok ||
+      !reply.body ||
+      (reply.headers.get("content-type") ?? "").includes("text/html")
+    )
+      throw Error(
+        "ML model asset unavailable: " + name + " (" + reply.status + ")",
+      );
     const temp = source + ".tmp";
     await pipeline(Readable.fromWeb(reply.body), createWriteStream(temp));
     await rename(temp, source);
@@ -58,7 +73,11 @@ const search = [
 const found = new Set();
 for (const dir of search) {
   let names = [];
-  try { names = await readdir(dir); } catch { continue; }
+  try {
+    names = await readdir(dir);
+  } catch {
+    continue;
+  }
   for (const name of names) {
     if (!/^ort-wasm.*\.(?:wasm|mjs)$/u.test(name) || found.has(name)) continue;
     await copyFile(join(dir, name), join(runtime, name));

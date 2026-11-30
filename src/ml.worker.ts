@@ -9,7 +9,12 @@ interface Request {
   words: string[];
   ignoredWords: string[];
 }
-type Prediction = { entity: string; score: number; index?: number; word?: string };
+type Prediction = {
+  entity: string;
+  score: number;
+  index?: number;
+  word?: string;
+};
 let classifier: Promise<(text: string) => Promise<Prediction[]>> | undefined;
 
 async function getModel() {
@@ -21,7 +26,8 @@ async function getModel() {
       env.allowRemoteModels = false;
       env.allowLocalModels = true;
       env.localModelPath = import.meta.env.BASE_URL + "ml-models/";
-      env.backends.onnx.wasm.wasmPaths = import.meta.env.BASE_URL + "ml-runtime/";
+      env.backends.onnx.wasm.wasmPaths =
+        import.meta.env.BASE_URL + "ml-runtime/";
       const model = await pipeline("token-classification", "prooflab-gec", {
         device: "wasm",
         dtype: "q8",
@@ -35,7 +41,11 @@ async function getModel() {
   }
   return classifier;
 }
-function spans(sentence: string, base: number, tokens: Prediction[]): ModelTokenPrediction[] {
+function spans(
+  sentence: string,
+  base: number,
+  tokens: Prediction[],
+): ModelTokenPrediction[] {
   const out: ModelTokenPrediction[] = [];
   let cursor = 0;
   for (const token of tokens) {
@@ -60,7 +70,9 @@ function spans(sentence: string, base: number, tokens: Prediction[]): ModelToken
 self.onmessage = async ({ data }: MessageEvent<Request>) => {
   try {
     if (data.text.length > 30_000) {
-      throw Error("Local ML currently supports documents up to 30,000 characters per check.");
+      throw Error(
+        "Local ML currently supports documents up to 30,000 characters per check.",
+      );
     }
     const model = await getModel();
     const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
@@ -68,20 +80,28 @@ self.onmessage = async ({ data }: MessageEvent<Request>) => {
     let checked = 0;
     for (const sentence of segmenter.segment(data.text)) {
       const fragment = sentence.segment;
-      if (!fragment.trim() || fragment.length > 240 || fragment.length < 8) continue;
+      if (!fragment.trim() || fragment.length > 240 || fragment.length < 8)
+        continue;
       if (++checked > 120) break;
       const predictions = await model(fragment);
       proposals.push(...spans(fragment, sentence.index, predictions));
     }
     const issues = safeMlIssues(
-      data.text, proposals, data.revision, data.existing, data.words, data.ignoredWords
+      data.text,
+      proposals,
+      data.revision,
+      data.existing,
+      data.words,
+      data.ignoredWords,
     );
     self.postMessage({ id: data.id, revision: data.revision, issues, checked });
   } catch {
     // Do not log, persist, or transmit input text, model outputs, or model errors.
     self.postMessage({
-      id: data.id, revision: data.revision,
-      error: "Local ML is unavailable or could not load its same-origin model. Harper remains active.",
+      id: data.id,
+      revision: data.revision,
+      error:
+        "Local ML is unavailable or could not load its same-origin model. Harper remains active.",
     });
   }
 };

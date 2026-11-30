@@ -301,19 +301,24 @@ export default function App() {
     if (!text.trim() || mlChecking) return;
     setMlChecking(true);
     setMlIssues([]);
-    setMlStatus("Loading local model and checking text… First use downloads about 130 MB.");
+    setMlStatus(
+      "Loading local model and checking text… First use downloads about 130 MB.",
+    );
     try {
       const result = await checkWithLocalMl(
-        text, current, issues, words, settings.ignoredWords
+        text,
+        current,
+        issues,
+        words,
+        settings.ignoredWords,
       );
       if (current !== revision.current) return;
       setMlIssues(result.issues);
       setMlStatus(
-        `Local ML checked ${result.checked} sentences; ${result.issues.length} additional suggestions. Harper remains active.`
+        `Local ML checked ${result.checked} sentences; ${result.issues.length} additional suggestions. Harper remains active.`,
       );
     } catch (error) {
-      if (current === revision.current)
-        setMlStatus((error as Error).message);
+      if (current === revision.current) setMlStatus((error as Error).message);
     } finally {
       setMlChecking(false);
     }
@@ -330,7 +335,9 @@ export default function App() {
     setWords((v) => [...new Set([...v, word])]);
     setNewWord("");
   }
-  const active = [...issues, ...mlIssues].filter((i) => !ignored.includes(i.id)),
+  const active = [...issues, ...mlIssues].filter(
+      (i) => !ignored.includes(i.id),
+    ),
     visible = active.filter((i) => filter === "All" || i.category === filter),
     chosen = active.find((i) => i.id === selected);
   const marks: React.ReactNode[] = [];
@@ -456,7 +463,11 @@ export default function App() {
             >
               {mlChecking ? "ML checking…" : "Check with local ML"}
             </button>
-            {mlStatus && <span className="muted" role="status">{mlStatus}</span>}
+            {mlStatus && (
+              <span className="muted" role="status">
+                {mlStatus}
+              </span>
+            )}
             <button
               className="focus-toggle"
               aria-pressed={focusMode}
