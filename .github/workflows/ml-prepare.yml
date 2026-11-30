@@ -5,6 +5,9 @@ on:
       - package.json
 permissions:
   contents: write
+concurrency:
+  group: prooflab-ml-lockfile
+  cancel-in-progress: true
 jobs:
   update-lock:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/private-local-gec-ml'
@@ -22,12 +25,14 @@ jobs:
       - name: Format new ML code
         run: |
           npm ci
-          npx prettier --write src/mlPolicy.ts src/mlPolicy.test.ts
+          npx prettier --write src/mlPolicy.ts src/mlPolicy.test.ts src/ml.worker.ts src/mlEngine.ts src/App.tsx scripts/stage-ml-model.mjs tests/local-ml.spec.ts .github/workflows/ml-pilot.yml .github/workflows/ml-prepare.yml .github/workflows/pages.yml
       - name: Commit lockfile and format
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json src/mlPolicy.ts src/mlPolicy.test.ts
+          git add package-lock.json src/mlPolicy.ts src/mlPolicy.test.ts src/ml.worker.ts src/mlEngine.ts src/App.tsx scripts/stage-ml-model.mjs tests/local-ml.spec.ts .github/workflows/ml-pilot.yml .github/workflows/ml-prepare.yml .github/workflows/pages.yml
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Lock ML dependencies and format ML policy"
+          git fetch origin feature/private-local-gec-ml
+          git rebase origin/feature/private-local-gec-ml
           git push origin HEAD:feature/private-local-gec-ml
