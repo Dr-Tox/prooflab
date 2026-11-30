@@ -1,0 +1,564 @@
+[
+  {
+    "id": "G01",
+    "group": "agreement",
+    "text": "The samples was analyzed using ELISA.",
+    "expected": "The samples were analyzed using ELISA.",
+    "target": "was",
+    "kind": "positive"
+  },
+  {
+    "id": "G02",
+    "group": "agreement",
+    "text": "The results indicates a dose-dependent effect.",
+    "expected": "The results indicate a dose-dependent effect.",
+    "target": "indicates",
+    "kind": "positive"
+  },
+  {
+    "id": "G03",
+    "group": "agreement",
+    "text": "The mice was housed under standard conditions.",
+    "expected": "The mice were housed under standard conditions.",
+    "target": "was",
+    "kind": "positive"
+  },
+  {
+    "id": "G04",
+    "group": "agreement",
+    "text": "The observed changes was transient.",
+    "expected": "The observed changes were transient.",
+    "target": "was",
+    "kind": "positive"
+  },
+  {
+    "id": "G05",
+    "group": "verb-form",
+    "text": "We did not measured the serum concentration.",
+    "expected": "We did not measure the serum concentration.",
+    "target": "measured",
+    "kind": "positive"
+  },
+  {
+    "id": "G06",
+    "group": "verb-form",
+    "text": "The cells were incubate for 24 h.",
+    "expected": "The cells were incubated for 24 h.",
+    "target": "incubate",
+    "kind": "positive"
+  },
+  {
+    "id": "G07",
+    "group": "agreement",
+    "text": "The instrument were calibrated before testing.",
+    "expected": "The instrument was calibrated before testing.",
+    "target": "were",
+    "kind": "positive"
+  },
+  {
+    "id": "G08",
+    "group": "verb-form",
+    "text": "The samples were analyze by LC-MS.",
+    "expected": "The samples were analyzed by LC-MS.",
+    "target": "analyze",
+    "kind": "positive"
+  },
+  {
+    "id": "G09",
+    "group": "agreement",
+    "text": "The response seem to depend on exposure duration.",
+    "expected": "The response seems to depend on exposure duration.",
+    "target": "seem",
+    "kind": "positive"
+  },
+  {
+    "id": "G10",
+    "group": "agreement",
+    "text": "The enzyme catalyze the reaction.",
+    "expected": "The enzyme catalyzes the reaction.",
+    "target": "catalyze",
+    "kind": "positive"
+  },
+  {
+    "id": "G11",
+    "group": "agreement",
+    "text": "The compound inhibit CYP3A4 activity.",
+    "expected": "The compound inhibits CYP3A4 activity.",
+    "target": "inhibit",
+    "kind": "positive"
+  },
+  {
+    "id": "G12",
+    "group": "agreement",
+    "text": "The inhibitor reduce oxidative stress.",
+    "expected": "The inhibitor reduces oxidative stress.",
+    "target": "reduce",
+    "kind": "positive"
+  },
+  {
+    "id": "G13",
+    "group": "agreement",
+    "text": "Exposure to PFAS were associated with inflammation.",
+    "expected": "Exposure to PFAS was associated with inflammation.",
+    "target": "were",
+    "kind": "positive"
+  },
+  {
+    "id": "G14",
+    "group": "agreement",
+    "text": "The microbeads was recovered by filtration.",
+    "expected": "The microbeads were recovered by filtration.",
+    "target": "was",
+    "kind": "positive"
+  },
+  {
+    "id": "G15",
+    "group": "agreement",
+    "text": "The immunoblots shows increased expression.",
+    "expected": "The immunoblots show increased expression.",
+    "target": "shows",
+    "kind": "positive"
+  },
+  {
+    "id": "G16",
+    "group": "agreement",
+    "text": "The experiment have confirmed the finding.",
+    "expected": "The experiment has confirmed the finding.",
+    "target": "have",
+    "kind": "positive"
+  },
+  {
+    "id": "G17",
+    "group": "verb-form",
+    "text": "We have did three independent experiments.",
+    "expected": "We have done three independent experiments.",
+    "target": "did",
+    "kind": "positive"
+  },
+  {
+    "id": "G18",
+    "group": "verb-form",
+    "text": "They have took samples from each animal.",
+    "expected": "They have taken samples from each animal.",
+    "target": "took",
+    "kind": "positive"
+  },
+  {
+    "id": "G19",
+    "group": "agreement",
+    "text": "The toxicity are unrelated to exposure.",
+    "expected": "The toxicity is unrelated to exposure.",
+    "target": "are",
+    "kind": "positive"
+  },
+  {
+    "id": "G20",
+    "group": "preposition",
+    "text": "The findings are consistent to previous reports.",
+    "expected": "The findings are consistent with previous reports.",
+    "target": "to",
+    "kind": "positive"
+  },
+  {
+    "id": "G21",
+    "group": "preposition",
+    "text": "The response was associated to IL-6 levels.",
+    "expected": "The response was associated with IL-6 levels.",
+    "target": "to",
+    "kind": "positive"
+  },
+  {
+    "id": "G22",
+    "group": "preposition",
+    "text": "The endpoint depends of the administered dose.",
+    "expected": "The endpoint depends on the administered dose.",
+    "target": "of",
+    "kind": "positive"
+  },
+  {
+    "id": "G23",
+    "group": "preposition",
+    "text": "The method is based in the published protocol.",
+    "expected": "The method is based on the published protocol.",
+    "target": "in",
+    "kind": "positive"
+  },
+  {
+    "id": "G24",
+    "group": "preposition",
+    "text": "The sample was characterized for its surface charge.",
+    "expected": "The sample was characterized by its surface charge.",
+    "target": "for",
+    "kind": "positive"
+  },
+  {
+    "id": "G25",
+    "group": "article",
+    "text": "A increase in ALT was observed.",
+    "expected": "An increase in ALT was observed.",
+    "target": "A",
+    "kind": "positive",
+    "targetStart": 0
+  },
+  {
+    "id": "G26",
+    "group": "article",
+    "text": "The mice received an oral dose of a inhibitor.",
+    "expected": "The mice received an oral dose of an inhibitor.",
+    "target": "a",
+    "kind": "positive",
+    "targetStart": 34
+  },
+  {
+    "id": "G27",
+    "group": "agreement",
+    "text": "Each of the animals were monitored.",
+    "expected": "Each of the animals was monitored.",
+    "target": "were",
+    "kind": "positive"
+  },
+  {
+    "id": "G28",
+    "group": "agreement",
+    "text": "One of the compounds were excluded.",
+    "expected": "One of the compounds was excluded.",
+    "target": "were",
+    "kind": "positive"
+  },
+  {
+    "id": "G29",
+    "group": "agreement",
+    "text": "The number of animals were recorded.",
+    "expected": "The number of animals was recorded.",
+    "target": "were",
+    "kind": "positive"
+  },
+  {
+    "id": "G30",
+    "group": "agreement",
+    "text": "The treated groups responds differently.",
+    "expected": "The treated groups respond differently.",
+    "target": "responds",
+    "kind": "positive"
+  },
+  {
+    "id": "G31",
+    "group": "verb-form",
+    "text": "The values were normalize to body weight.",
+    "expected": "The values were normalized to body weight.",
+    "target": "normalize",
+    "kind": "positive"
+  },
+  {
+    "id": "G32",
+    "group": "verb-form",
+    "text": "The assay was perform in duplicate.",
+    "expected": "The assay was performed in duplicate.",
+    "target": "perform",
+    "kind": "positive"
+  },
+  {
+    "id": "G33",
+    "group": "verb-form",
+    "text": "The enzyme activity has decrease significantly.",
+    "expected": "The enzyme activity has decreased significantly.",
+    "target": "decrease",
+    "kind": "positive"
+  },
+  {
+    "id": "G34",
+    "group": "comparative",
+    "text": "The exposed group had higher levels then controls.",
+    "expected": "The exposed group had higher levels than controls.",
+    "target": "then",
+    "kind": "positive"
+  },
+  {
+    "id": "G35",
+    "group": "comparative",
+    "text": "The signal was more intense then expected.",
+    "expected": "The signal was more intense than expected.",
+    "target": "then",
+    "kind": "positive"
+  },
+  {
+    "id": "G36",
+    "group": "spacing",
+    "text": "The offspring were exposed at1.0 mg/L.",
+    "expected": "The offspring were exposed at 1.0 mg/L.",
+    "target": "at1.0",
+    "kind": "positive"
+  },
+  {
+    "id": "G37",
+    "group": "spacing",
+    "text": "The mice were monitored for24 hours.",
+    "expected": "The mice were monitored for 24 hours.",
+    "target": "for24",
+    "kind": "positive"
+  },
+  {
+    "id": "G38",
+    "group": "tense",
+    "text": "We have analyzed the samples yesterday.",
+    "expected": "We analyzed the samples yesterday.",
+    "target": "have",
+    "kind": "positive"
+  },
+  {
+    "id": "G39",
+    "group": "verb-form",
+    "text": "The cells was grow in culture.",
+    "expected": "The cells were grown in culture.",
+    "target": "was grow",
+    "kind": "positive"
+  },
+  {
+    "id": "G40",
+    "group": "punctuation",
+    "text": "The results were significant however the effect was small.",
+    "expected": "The results were significant; however, the effect was small.",
+    "target": "however",
+    "kind": "positive"
+  },
+  {
+    "id": "N01",
+    "group": "scientific",
+    "text": "The cells were exposed to 1.0 mg/L of PFOA.",
+    "expected": "The cells were exposed to 1.0 mg/L of PFOA.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N02",
+    "group": "scientific",
+    "text": "TNF-α and IL-6 were quantified using ELISA.",
+    "expected": "TNF-α and IL-6 were quantified using ELISA.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N03",
+    "group": "scientific",
+    "text": "CYP3A4 activity decreased at the highest dose.",
+    "expected": "CYP3A4 activity decreased at the highest dose.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N04",
+    "group": "scientific",
+    "text": "The p53 protein was detected in A549 cells.",
+    "expected": "The p53 protein was detected in A549 cells.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N05",
+    "group": "scientific",
+    "text": "Samples contained 2 × 10⁻³ mol/L of NaCl.",
+    "expected": "Samples contained 2 × 10⁻³ mol/L of NaCl.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N06",
+    "group": "scientific",
+    "text": "The solution was maintained at 37 °C.",
+    "expected": "The solution was maintained at 37 °C.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N07",
+    "group": "scientific",
+    "text": "We observed no statistically significant changes.",
+    "expected": "We observed no statistically significant changes.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N08",
+    "group": "scientific",
+    "text": "The effect may be associated with the exposure.",
+    "expected": "The effect may be associated with the exposure.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N09",
+    "group": "scientific",
+    "text": "These findings do not establish causality.",
+    "expected": "These findings do not establish causality.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N10",
+    "group": "scientific",
+    "text": "The biomarker levels might differ across populations.",
+    "expected": "The biomarker levels might differ across populations.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N11",
+    "group": "scientific",
+    "text": "The concentrations were 1, 5, and 10 µg/L.",
+    "expected": "The concentrations were 1, 5, and 10 µg/L.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N12",
+    "group": "scientific",
+    "text": "PFHxS exposure was evaluated in vitro.",
+    "expected": "PFHxS exposure was evaluated in vitro.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N13",
+    "group": "scientific",
+    "text": "The confidence interval was 0.8–1.3.",
+    "expected": "The confidence interval was 0.8–1.3.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N14",
+    "group": "scientific",
+    "text": "The model used the notation p < 0.05.",
+    "expected": "The model used the notation p < 0.05.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N15",
+    "group": "scientific",
+    "text": "Microbeads were characterized by electron microscopy.",
+    "expected": "Microbeads were characterized by electron microscopy.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N16",
+    "group": "scientific",
+    "text": "The samples were collected from both sexes.",
+    "expected": "The samples were collected from both sexes.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N17",
+    "group": "scientific",
+    "text": "Compared with controls, liver weight increased modestly.",
+    "expected": "Compared with controls, liver weight increased modestly.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N18",
+    "group": "scientific",
+    "text": "The results suggest an association, not a causal effect.",
+    "expected": "The results suggest an association, not a causal effect.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N19",
+    "group": "tense",
+    "text": "The samples were incubated overnight and are now stored at −80 °C.",
+    "expected": "The samples were incubated overnight and are now stored at −80 °C.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N20",
+    "group": "tense",
+    "text": "The experiment was completed yesterday, and the data are available today.",
+    "expected": "The experiment was completed yesterday, and the data are available today.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N21",
+    "group": "tense",
+    "text": "Previously, we measured ALT; currently, we assess AST.",
+    "expected": "Previously, we measured ALT; currently, we assess AST.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N22",
+    "group": "grammar",
+    "text": "Each sample was analyzed independently.",
+    "expected": "Each sample was analyzed independently.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N23",
+    "group": "grammar",
+    "text": "The number of animals was recorded.",
+    "expected": "The number of animals was recorded.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N24",
+    "group": "grammar",
+    "text": "The samples were analyzed using an established protocol.",
+    "expected": "The samples were analyzed using an established protocol.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N25",
+    "group": "grammar",
+    "text": "The findings are consistent with previous reports.",
+    "expected": "The findings are consistent with previous reports.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N26",
+    "group": "grammar",
+    "text": "The endpoint depends on the administered dose.",
+    "expected": "The endpoint depends on the administered dose.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N27",
+    "group": "grammar",
+    "text": "The response was associated with IL-6 levels.",
+    "expected": "The response was associated with IL-6 levels.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N28",
+    "group": "scientific",
+    "text": "MYB-NFIB fusion transcripts were detected.",
+    "expected": "MYB-NFIB fusion transcripts were detected.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N29",
+    "group": "scientific",
+    "text": "We detected 0.001% recovery with no measurable bias.",
+    "expected": "We detected 0.001% recovery with no measurable bias.",
+    "target": "",
+    "kind": "control"
+  },
+  {
+    "id": "N30",
+    "group": "scientific",
+    "text": "The serum concentration remained below 5 ng/mL.",
+    "expected": "The serum concentration remained below 5 ng/mL.",
+    "target": "",
+    "kind": "control"
+  }
+]

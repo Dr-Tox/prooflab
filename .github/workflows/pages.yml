@@ -36,6 +36,13 @@ jobs:
       - run: npm run build
       - name: Stage opt-in model assets (not included in PWA precache)
         run: node scripts/stage-ml-model.mjs
+      - name: Measure v3.1 versus v3.2 local-ML quality
+        run: npx vite-node benchmark/ml-comparison/compare.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-head-to-head-evaluation
+          path: benchmark/ml-comparison/reports/compare.json
+          retention-days: 30
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
