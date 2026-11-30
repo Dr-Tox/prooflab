@@ -4,3 +4,6 @@ dist/
 playwright-report/
 test-results/
 .DS_Store
+
+# Large optional on-device ML weights are build cache only.
+.prooflab-ml-cache/
