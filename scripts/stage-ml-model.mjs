@@ -1,7 +1,6 @@
 // Run only in CI/build. Public ONNX weights are downloaded into a static
 // artifact, never requested from a third party at browser inference time.
 // All runtime requests remain same-origin GETs, with no manuscript data.
-import { createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
 import { copyFile, mkdir, readdir, rename, stat } from "node:fs/promises";
 import { Readable } from "node:stream";
