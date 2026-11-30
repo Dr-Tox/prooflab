@@ -376,7 +376,7 @@ export default function App() {
             }}
           >
             <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" />
-            ProofLab<span>Scientific writing assistant · v3.1</span>
+            ProofLab<span>Scientific writing assistant · v3.2 beta</span>
           </a>
           <span className="privacy-pill">
             <span className="dot" />
@@ -463,6 +463,7 @@ export default function App() {
             >
               {mlChecking ? "ML checking…" : "Check with local ML"}
             </button>
+            <span className="muted">ML optional · ~130 MB first use</span>
             {mlStatus && (
               <span className="muted" role="status">
                 {mlStatus}
