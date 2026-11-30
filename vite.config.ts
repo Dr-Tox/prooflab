@@ -16,7 +16,7 @@ export default defineConfig({
           fileName: "release.json",
           source:
             JSON.stringify({
-              version: "3.1.0",
+              version: "3.2.0-beta.4",
               commit: process.env.GITHUB_SHA || "local",
               harper: "3.0.0",
             }) + "\n",
