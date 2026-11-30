@@ -33,6 +33,7 @@ jobs:
           git add package-lock.json src/mlPolicy.ts src/mlPolicy.test.ts src/ml.worker.ts src/mlEngine.ts src/App.tsx scripts/stage-ml-model.mjs tests/local-ml.spec.ts
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Lock ML dependencies and format ML policy"
+          git restore .github/workflows/ml-pilot.yml .github/workflows/ml-prepare.yml .github/workflows/pages.yml
           git fetch origin feature/private-local-gec-ml
           git rebase origin/feature/private-local-gec-ml
           git push origin HEAD:feature/private-local-gec-ml
