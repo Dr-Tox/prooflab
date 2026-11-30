@@ -455,7 +455,7 @@ export default function App() {
               {enginePhase === "ready" && busy ? "Checking locally…" : status}
             </p>
             <button
-              className="focus-toggle"
+              className="ml-toggle"
               type="button"
               disabled={mlChecking || !text.trim()}
               onClick={() => void runLocalMl()}
