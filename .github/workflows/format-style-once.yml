@@ -1,0 +1,30 @@
+name: Format personal style once
+on:
+  pull_request:
+    paths:
+      - .github/workflows/format-style-once.yml
+permissions:
+  contents: write
+jobs:
+  format:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/personal-style-library'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/personal-style-library
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prettier --write src/App.tsx src/style.css src/personalStyle.ts src/personalStyle.test.ts tests/personal-style.spec.ts playwright.config.ts
+      - name: Commit formatted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/App.tsx src/style.css src/personalStyle.ts src/personalStyle.test.ts tests/personal-style.spec.ts playwright.config.ts
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: format personal style feature"
+            git push origin HEAD:feature/personal-style-library
+          fi
