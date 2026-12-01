@@ -1356,3 +1356,11 @@ body.prooflab-dark .section-picker select {
     justify-content: space-between;
   }
 }
+
+@media (max-width: 850px) {
+  nav { flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; }
+  nav button { flex: 0 1 auto; max-width: 100%; white-space: normal; }
+  .workspace-controls > * { min-width: 0; }
+  .section-picker { flex-wrap: wrap; max-width: 100%; }
+  .section-picker select { max-width: 100%; }
+}
