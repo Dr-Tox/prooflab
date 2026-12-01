@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 
-test("dark theme is enabled by default and light preference survives a reload", async ({ page }) => {
+test("dark theme is enabled by default and light preference survives a reload", async ({
+  page,
+}) => {
   await page.goto("./");
   await expect(page.getByText("Harper · running on your device")).toBeVisible();
   await expect(page.locator("body")).toHaveClass(/prooflab-dark/);
@@ -14,7 +16,9 @@ test("dark theme is enabled by default and light preference survives a reload", 
   await expect(page.locator("body")).toHaveClass(/prooflab-dark/);
 });
 
-test("focus shows only the manuscript, preserves text and has an accessible exit on desktop and mobile", async ({ page }) => {
+test("focus shows only the manuscript, preserves text and has an accessible exit on desktop and mobile", async ({
+  page,
+}) => {
   await page.goto("./");
   await expect(page.getByText("Harper · running on your device")).toBeVisible();
   const editor = page.getByRole("textbox", { name: "Document text" });
@@ -36,11 +40,18 @@ test("focus shows only the manuscript, preserves text and has an accessible exit
   }
 });
 
-test("automatic ML is opt-in, shows ON/OFF and rechecks a changed manuscript", async ({ page, context }) => {
+test("automatic ML is opt-in, shows ON/OFF and rechecks a changed manuscript", async ({
+  page,
+  context,
+}) => {
   test.setTimeout(180_000);
   const captured: { url: string; method: string; body: string | null }[] = [];
   context.on("request", (request) => {
-    captured.push({ url: request.url(), method: request.method(), body: request.postData() });
+    captured.push({
+      url: request.url(),
+      method: request.method(),
+      body: request.postData(),
+    });
   });
   await page.goto("./");
   await expect(page.getByText("Harper · running on your device")).toBeVisible();
@@ -55,10 +66,14 @@ test("automatic ML is opt-in, shows ON/OFF and rechecks a changed manuscript", a
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(toggle).toContainText("ML auto: ON");
-  await expect(page.getByText(/Local ML checked [0-9]+ sentences/)).toBeVisible({ timeout: 150_000 });
+  await expect(page.getByText(/Local ML checked [0-9]+ sentences/)).toBeVisible(
+    { timeout: 150_000 },
+  );
   const second = "The results was based in the same protocol.";
   await editor.fill(second);
-  await expect(page.getByText(/Local ML checked [0-9]+ sentences/)).toBeVisible({ timeout: 150_000 });
+  await expect(page.getByText(/Local ML checked [0-9]+ sentences/)).toBeVisible(
+    { timeout: 150_000 },
+  );
   await toggle.click();
   await expect(toggle).toContainText("ML auto: OFF");
   for (const r of captured) {
