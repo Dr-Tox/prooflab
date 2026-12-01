@@ -1061,40 +1061,222 @@ summary {
 }
 
 /* Personal UI: dark theme, local ML status and manuscript-only focus. */
-.auto-ml-toggle[aria-pressed="true"]{border-color:#27a982;color:#158363}
-.ml-indicator{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8b96a6;margin-right:5px}.ml-indicator.ml-on{background:#20b881;box-shadow:0 0 0 3px #20b88122}
-.workspace.focus-mode{position:fixed;inset:0;z-index:1000;overflow:auto;display:block;padding:clamp(14px,4vw,64px);background:#f5f7fb}
-.workspace.focus-mode .editor-card{max-width:1000px;min-height:calc(100vh - 2 * clamp(14px,4vw,64px));margin:0 auto;display:flex!important;flex-direction:column}
-.workspace.focus-mode .card-heading,.workspace.focus-mode .toolbar,.workspace.focus-mode .document-footer,.workspace.focus-mode .analysis{display:none!important}
-.workspace.focus-mode .document{flex:1;min-height:75vh;padding:clamp(20px,5vw,65px)}
-.focus-exit{position:fixed;top:12px;right:16px;z-index:1002;background:#16243b;color:#fff;border:1px solid #475569;border-radius:9px;padding:9px 14px}.focus-exit span{opacity:.65}
-body.prooflab-dark{background:#0c1321;color:#e6edf8}
-body.prooflab-dark header,body.prooflab-dark main,body.prooflab-dark .intro,body.prooflab-dark .workspace-top{background:#0c1321;color:#e6edf8}
-body.prooflab-dark .card,body.prooflab-dark .editor-card,body.prooflab-dark .management,body.prooflab-dark .review,body.prooflab-dark .toolbar,body.prooflab-dark .document,body.prooflab-dark .card-heading,body.prooflab-dark .document-footer{background:#152238;color:#e6edf8;border-color:#34445e}
-body.prooflab-dark input,body.prooflab-dark select,body.prooflab-dark textarea,body.prooflab-dark button,body.prooflab-dark .mobile-switch{background:#1c2d46;color:#e6edf8;border-color:#3b506d}
-body.prooflab-dark .nav-active,body.prooflab-dark .auto-ml-toggle[aria-pressed="true"]{color:#6de1b5}
-body.prooflab-dark p,body.prooflab-dark .muted,body.prooflab-dark .proofreading-status,body.prooflab-dark .rule small{color:#b3c4dc}
-body.prooflab-dark .workspace.focus-mode{background:#0c1321}
-body.prooflab-dark .focus-exit{background:#29405f;color:#fff}
-body.prooflab-dark .document[contenteditable="true"]{caret-color:#fff}
-@media(max-width:850px){.focus-toggle{display:inline-flex}.workspace.focus-mode .editor-card{overflow:visible}}
+.auto-ml-toggle[aria-pressed="true"] {
+  border-color: #27a982;
+  color: #158363;
+}
+.ml-indicator {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8b96a6;
+  margin-right: 5px;
+}
+.ml-indicator.ml-on {
+  background: #20b881;
+  box-shadow: 0 0 0 3px #20b88122;
+}
+.workspace.focus-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: auto;
+  display: block;
+  padding: clamp(14px, 4vw, 64px);
+  background: #f5f7fb;
+}
+.workspace.focus-mode .editor-card {
+  max-width: 1000px;
+  min-height: calc(100vh - 2 * clamp(14px, 4vw, 64px));
+  margin: 0 auto;
+  display: flex !important;
+  flex-direction: column;
+}
+.workspace.focus-mode .card-heading,
+.workspace.focus-mode .toolbar,
+.workspace.focus-mode .document-footer,
+.workspace.focus-mode .analysis {
+  display: none !important;
+}
+.workspace.focus-mode .document {
+  flex: 1;
+  min-height: 75vh;
+  padding: clamp(20px, 5vw, 65px);
+}
+.focus-exit {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 1002;
+  background: #16243b;
+  color: #fff;
+  border: 1px solid #475569;
+  border-radius: 9px;
+  padding: 9px 14px;
+}
+.focus-exit span {
+  opacity: 0.65;
+}
+body.prooflab-dark {
+  background: #0c1321;
+  color: #e6edf8;
+}
+body.prooflab-dark header,
+body.prooflab-dark main,
+body.prooflab-dark .intro,
+body.prooflab-dark .workspace-top {
+  background: #0c1321;
+  color: #e6edf8;
+}
+body.prooflab-dark .card,
+body.prooflab-dark .editor-card,
+body.prooflab-dark .management,
+body.prooflab-dark .review,
+body.prooflab-dark .toolbar,
+body.prooflab-dark .document,
+body.prooflab-dark .card-heading,
+body.prooflab-dark .document-footer {
+  background: #152238;
+  color: #e6edf8;
+  border-color: #34445e;
+}
+body.prooflab-dark input,
+body.prooflab-dark select,
+body.prooflab-dark textarea,
+body.prooflab-dark button,
+body.prooflab-dark .mobile-switch {
+  background: #1c2d46;
+  color: #e6edf8;
+  border-color: #3b506d;
+}
+body.prooflab-dark .nav-active,
+body.prooflab-dark .auto-ml-toggle[aria-pressed="true"] {
+  color: #6de1b5;
+}
+body.prooflab-dark p,
+body.prooflab-dark .muted,
+body.prooflab-dark .proofreading-status,
+body.prooflab-dark .rule small {
+  color: #b3c4dc;
+}
+body.prooflab-dark .workspace.focus-mode {
+  background: #0c1321;
+}
+body.prooflab-dark .focus-exit {
+  background: #29405f;
+  color: #fff;
+}
+body.prooflab-dark .document[contenteditable="true"] {
+  caret-color: #fff;
+}
+@media (max-width: 850px) {
+  .focus-toggle {
+    display: inline-flex;
+  }
+  .workspace.focus-mode .editor-card {
+    overflow: visible;
+  }
+}
 
 /* Keep the existing focus toggle as the sole visible exit control. */
-body:has(.workspace.focus-mode) .focus-toggle{position:fixed;top:12px;right:16px;z-index:1002;background:#29405f;color:#fff;border:1px solid #536b89}
-body.prooflab-dark .brand,body.prooflab-dark h1,body.prooflab-dark h2,body.prooflab-dark h3,body.prooflab-dark nav button,body.prooflab-dark .document,body.prooflab-dark .issue-title strong{color:#e6edf8}
-body.prooflab-dark .privacy-pill{background:#15372f;color:#87e6ba;border-color:#316a56}
-body.prooflab-dark .review,body.prooflab-dark .engine-status,body.prooflab-dark .filters,body.prooflab-dark .issue,body.prooflab-dark .issue-title,body.prooflab-dark .issue-detail{background:#192943;color:#e6edf8;border-color:#34445e}
-body.prooflab-dark .review h3,body.prooflab-dark .review h3 span,body.prooflab-dark .issue-detail p,body.prooflab-dark .issue-detail small,body.prooflab-dark .empty,body.prooflab-dark .empty h3,body.prooflab-dark .document-footer{color:#b3c4dc}
-body.prooflab-dark .toolbar button{background:transparent}
-body.prooflab-dark .mark{background:#634c23;color:#fff0d0;border-bottom-color:#e6ad50}
-body.prooflab-dark .mark.spelling{background:#623544;color:#ffe1e7;border-bottom-color:#ed8da5}
-body.prooflab-dark .mark.scientific{background:#433969;color:#eee3ff;border-bottom-color:#b49afa}
-body.prooflab-dark .mark.style{background:#27486c;color:#deedff;border-bottom-color:#91b6ff}
-body.prooflab-dark .category{background:#583d24;color:#ffd3a4}
-body.prooflab-dark .category.spelling{background:#5c3549;color:#ffb5c5}
-body.prooflab-dark .category.scientific{background:#48355e;color:#e1c6ff}
-body.prooflab-dark .category.style{background:#294966;color:#bddbff}
-body.prooflab-dark .primary{background:#245fc9;color:#fff;border-color:#245fc9}
-body.prooflab-dark .primary:hover{background:#3676e5}
-body.prooflab-dark .count,body.prooflab-dark .filters .filter-active{background:#294966;color:#bddbff;border-color:#496b9b}
-body.prooflab-dark .notice,body.prooflab-dark .engine-warning{background:#493c25;color:#ffe5aa}
+body:has(.workspace.focus-mode) .focus-toggle {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 1002;
+  background: #29405f;
+  color: #fff;
+  border: 1px solid #536b89;
+}
+body.prooflab-dark .brand,
+body.prooflab-dark h1,
+body.prooflab-dark h2,
+body.prooflab-dark h3,
+body.prooflab-dark nav button,
+body.prooflab-dark .document,
+body.prooflab-dark .issue-title strong {
+  color: #e6edf8;
+}
+body.prooflab-dark .privacy-pill {
+  background: #15372f;
+  color: #87e6ba;
+  border-color: #316a56;
+}
+body.prooflab-dark .review,
+body.prooflab-dark .engine-status,
+body.prooflab-dark .filters,
+body.prooflab-dark .issue,
+body.prooflab-dark .issue-title,
+body.prooflab-dark .issue-detail {
+  background: #192943;
+  color: #e6edf8;
+  border-color: #34445e;
+}
+body.prooflab-dark .review h3,
+body.prooflab-dark .review h3 span,
+body.prooflab-dark .issue-detail p,
+body.prooflab-dark .issue-detail small,
+body.prooflab-dark .empty,
+body.prooflab-dark .empty h3,
+body.prooflab-dark .document-footer {
+  color: #b3c4dc;
+}
+body.prooflab-dark .toolbar button {
+  background: transparent;
+}
+body.prooflab-dark .mark {
+  background: #634c23;
+  color: #fff0d0;
+  border-bottom-color: #e6ad50;
+}
+body.prooflab-dark .mark.spelling {
+  background: #623544;
+  color: #ffe1e7;
+  border-bottom-color: #ed8da5;
+}
+body.prooflab-dark .mark.scientific {
+  background: #433969;
+  color: #eee3ff;
+  border-bottom-color: #b49afa;
+}
+body.prooflab-dark .mark.style {
+  background: #27486c;
+  color: #deedff;
+  border-bottom-color: #91b6ff;
+}
+body.prooflab-dark .category {
+  background: #583d24;
+  color: #ffd3a4;
+}
+body.prooflab-dark .category.spelling {
+  background: #5c3549;
+  color: #ffb5c5;
+}
+body.prooflab-dark .category.scientific {
+  background: #48355e;
+  color: #e1c6ff;
+}
+body.prooflab-dark .category.style {
+  background: #294966;
+  color: #bddbff;
+}
+body.prooflab-dark .primary {
+  background: #245fc9;
+  color: #fff;
+  border-color: #245fc9;
+}
+body.prooflab-dark .primary:hover {
+  background: #3676e5;
+}
+body.prooflab-dark .count,
+body.prooflab-dark .filters .filter-active {
+  background: #294966;
+  color: #bddbff;
+  border-color: #496b9b;
+}
+body.prooflab-dark .notice,
+body.prooflab-dark .engine-warning {
+  background: #493c25;
+  color: #ffe5aa;
+}

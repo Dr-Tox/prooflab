@@ -57,7 +57,9 @@ export default function App() {
     [mlIssues, setMlIssues] = useState<Issue[]>([]),
     [mlChecking, setMlChecking] = useState(false),
     [autoMl, setAutoMl] = useState(false),
-    [darkMode, setDarkMode] = useState(() => localStorage.getItem("prooflab-theme") !== "light"),
+    [darkMode, setDarkMode] = useState(
+      () => localStorage.getItem("prooflab-theme") !== "light",
+    ),
     [mlStatus, setMlStatus] = useState(""),
     [analysisRevision, setAnalysisRevision] = useState(0),
     [diagnostics, setDiagnostics] = useState<EngineDiagnostics>(),
@@ -172,7 +174,9 @@ export default function App() {
   }, [darkMode]);
   useEffect(() => {
     if (!focusMode) return;
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setFocusMode(false); };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setFocusMode(false);
+    };
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
   }, [focusMode]);
@@ -346,9 +350,14 @@ export default function App() {
   }
   useEffect(() => {
     if (
-      !autoMl || !loaded || !text.trim() || busy || mlChecking ||
+      !autoMl ||
+      !loaded ||
+      !text.trim() ||
+      busy ||
+      mlChecking ||
       mlAttemptedRevision.current === revision.current
-    ) return;
+    )
+      return;
     const timer = window.setTimeout(() => void runLocalMl(), 1400);
     return () => window.clearTimeout(timer);
   }, [autoMl, text, analysisRevision, busy, mlChecking, loaded]);
@@ -479,8 +488,31 @@ export default function App() {
             </label>
           </div>
           <div className="workspace-controls">
-            <button type="button" className="theme-toggle" aria-pressed={darkMode} onClick={() => setDarkMode((v) => !v)}>{darkMode ? "☀ Light theme" : "☾ Dark theme"}</button>
-            <button type="button" className="auto-ml-toggle" aria-pressed={autoMl} onClick={() => { setAutoMl((v) => !v); setMlStatus(""); if (autoMl) setMlIssues([]); }} aria-label={`Automatic local ML ${autoMl ? "on" : "off"}`}><span className={`ml-indicator ${autoMl ? "ml-on" : ""}`} aria-hidden="true" /> ML auto: {autoMl ? "ON" : "OFF"}</button>
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-pressed={darkMode}
+              onClick={() => setDarkMode((v) => !v)}
+            >
+              {darkMode ? "☀ Light theme" : "☾ Dark theme"}
+            </button>
+            <button
+              type="button"
+              className="auto-ml-toggle"
+              aria-pressed={autoMl}
+              onClick={() => {
+                setAutoMl((v) => !v);
+                setMlStatus("");
+                if (autoMl) setMlIssues([]);
+              }}
+              aria-label={`Automatic local ML ${autoMl ? "on" : "off"}`}
+            >
+              <span
+                className={`ml-indicator ${autoMl ? "ml-on" : ""}`}
+                aria-hidden="true"
+              />{" "}
+              ML auto: {autoMl ? "ON" : "OFF"}
+            </button>
             <p className="proofreading-status" role="status">
               <span className="dot" />
               {enginePhase === "ready" && busy ? "Checking locally…" : status}
@@ -1237,8 +1269,9 @@ export default function App() {
             <h2>Your work stays with you.</h2>
             <p>
               ProofLab checks English using Harper WebAssembly in a local
-              browser worker. Optional GECToR ML runs on this device when enabled. No accounts,
-              analytics, remote proofreading, or cloud synchronization are used.
+              browser worker. Optional GECToR ML runs on this device when
+              enabled. No accounts, analytics, remote proofreading, or cloud
+              synchronization are used.
             </p>
             <h3>What is stored?</h3>
             <p>
