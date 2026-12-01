@@ -1280,3 +1280,102 @@ body.prooflab-dark .engine-warning {
   background: #493c25;
   color: #ffe5aa;
 }
+
+/* Personal style library */
+.style-library {
+  display: grid;
+  gap: 20px;
+}
+.style-library form {
+  display: grid;
+  gap: 12px;
+  max-width: 780px;
+}
+.style-library form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+.style-library textarea {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #172b4d;
+  font: inherit;
+  resize: vertical;
+}
+.style-library select,
+.section-picker select {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #172b4d;
+}
+.section-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.style-pairs {
+  display: grid;
+  gap: 10px;
+}
+.style-pair {
+  padding: 14px;
+  border: 1px solid #dce2ed;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.style-pair p {
+  margin: 8px 0;
+}
+.style-pair label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+body.prooflab-dark .style-pair {
+  background: #192943;
+  border-color: #34445e;
+}
+body.prooflab-dark .style-library textarea,
+body.prooflab-dark .style-library select,
+body.prooflab-dark .section-picker select {
+  background: #1c2d46;
+  color: #e6edf8;
+  border-color: #3b506d;
+}
+@media (max-width: 650px) {
+  .section-picker {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 850px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px 12px;
+  }
+  nav button {
+    flex: 0 1 auto;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .workspace-controls > * {
+    min-width: 0;
+  }
+  .section-picker {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .section-picker select {
+    max-width: 100%;
+  }
+}
