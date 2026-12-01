@@ -87,3 +87,7 @@ ProofLab adds conservative term-aware conflict resolution, morphology-aware subj
 ### Dedicated tense/aspect evaluation
 
 `npm run benchmark:tense -- --check` evaluates 315 frozen tense/aspect and control cases independently of agreement. Context-dependent temporal findings are manual review; correcting an auxiliary is not a claim to resolve chronology. The [temporal benchmark](benchmark/tense/README.md) records before/after outputs, scientific mixed-tense controls, the held-out split, safety tradeoffs and remaining limitations. Scientific paragraph boundaries are preserved through native block-based editor input.
+
+## My Writing Style (personal phrase pairs)
+
+Open **My Writing Style** to add an original phrase and its preferred scientific wording. Select a section or All, then click **Add Style Example**. Import/export UTF-8 CSV with `original,preferred,section` columns, or JSON arrays of those fields. Use the **Manuscript section** selector in Editor to activate section-specific examples. Suggestions are exact, case-insensitive phrase matches with word boundaries and require manual acceptance; this is not model fine-tuning or semantic generalization. Review every change for scientific accuracy. The library is saved only in local browser IndexedDB; export a backup before clearing site data. Maximum 500 pairs and 1 MB per imported file.
