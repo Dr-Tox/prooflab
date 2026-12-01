@@ -27,7 +27,7 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testMatch: ["app.spec.ts", "local-ml.spec.ts"],
+      testMatch: ["app.spec.ts", "local-ml.spec.ts", "personal-ui.spec.ts"],
       use: { ...devices["Desktop Chrome"] },
     },
     {

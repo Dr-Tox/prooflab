@@ -56,6 +56,10 @@ export default function App() {
     [issues, setIssues] = useState<Issue[]>([]),
     [mlIssues, setMlIssues] = useState<Issue[]>([]),
     [mlChecking, setMlChecking] = useState(false),
+    [autoMl, setAutoMl] = useState(false),
+    [darkMode, setDarkMode] = useState(
+      () => localStorage.getItem("prooflab-theme") !== "light",
+    ),
     [mlStatus, setMlStatus] = useState(""),
     [analysisRevision, setAnalysisRevision] = useState(0),
     [diagnostics, setDiagnostics] = useState<EngineDiagnostics>(),
@@ -83,7 +87,9 @@ export default function App() {
     history = useRef<{ text: string; html: string; caret?: Caret }[]>([]),
     revision = useRef(0),
     storageQueue = useRef(Promise.resolve()),
-    storageRevision = useRef(0);
+    storageRevision = useRef(0),
+    mlInFlight = useRef(false),
+    mlAttemptedRevision = useRef<number | null>(null);
   function invalidate() {
     ++revision.current;
     setAnalysisRevision(revision.current);
@@ -161,6 +167,19 @@ export default function App() {
         setStatus("Harper could not load. Reload to retry.");
       });
   }, []);
+  useEffect(() => {
+    document.body.classList.toggle("prooflab-dark", darkMode);
+    localStorage.setItem("prooflab-theme", darkMode ? "dark" : "light");
+    return () => document.body.classList.remove("prooflab-dark");
+  }, [darkMode]);
+  useEffect(() => {
+    if (!focusMode) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setFocusMode(false);
+    };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [focusMode]);
   const documentToSave = settings.saveDocument ? text : null;
   useEffect(() => {
     if (!loaded) return;
@@ -298,7 +317,9 @@ export default function App() {
   }
   async function runLocalMl() {
     const current = revision.current;
-    if (!text.trim() || mlChecking) return;
+    if (!text.trim() || mlInFlight.current) return;
+    mlInFlight.current = true;
+    mlAttemptedRevision.current = current;
     setMlChecking(true);
     setMlIssues([]);
     setMlStatus(
@@ -318,11 +339,28 @@ export default function App() {
         `Local ML checked ${result.checked} sentences; ${result.issues.length} additional suggestions. Harper remains active.`,
       );
     } catch (error) {
-      if (current === revision.current) setMlStatus((error as Error).message);
+      if (current === revision.current) {
+        setMlStatus((error as Error).message);
+        setAutoMl(false);
+      }
     } finally {
+      mlInFlight.current = false;
       setMlChecking(false);
     }
   }
+  useEffect(() => {
+    if (
+      !autoMl ||
+      !loaded ||
+      !text.trim() ||
+      busy ||
+      mlChecking ||
+      mlAttemptedRevision.current === revision.current
+    )
+      return;
+    const timer = window.setTimeout(() => void runLocalMl(), 1400);
+    return () => window.clearTimeout(timer);
+  }, [autoMl, text, analysisRevision, busy, mlChecking, loaded]);
   function update(patch: Partial<Settings>) {
     setSettings((s) => ({ ...s, ...patch }));
   }
@@ -450,6 +488,31 @@ export default function App() {
             </label>
           </div>
           <div className="workspace-controls">
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-pressed={darkMode}
+              onClick={() => setDarkMode((v) => !v)}
+            >
+              {darkMode ? "☀ Light theme" : "☾ Dark theme"}
+            </button>
+            <button
+              type="button"
+              className="auto-ml-toggle"
+              aria-pressed={autoMl}
+              onClick={() => {
+                setAutoMl((v) => !v);
+                setMlStatus("");
+                if (autoMl) setMlIssues([]);
+              }}
+              aria-label={`Automatic local ML ${autoMl ? "on" : "off"}`}
+            >
+              <span
+                className={`ml-indicator ${autoMl ? "ml-on" : ""}`}
+                aria-hidden="true"
+              />{" "}
+              ML auto: {autoMl ? "ON" : "OFF"}
+            </button>
             <p className="proofreading-status" role="status">
               <span className="dot" />
               {enginePhase === "ready" && busy ? "Checking locally…" : status}
@@ -1206,8 +1269,9 @@ export default function App() {
             <h2>Your work stays with you.</h2>
             <p>
               ProofLab checks English using Harper WebAssembly in a local
-              browser worker. No AI models, accounts, analytics, remote
-              proofreading, or cloud synchronization are used.
+              browser worker. Optional GECToR ML runs on this device when
+              enabled. No accounts, analytics, remote proofreading, or cloud
+              synchronization are used.
             </p>
             <h3>What is stored?</h3>
             <p>

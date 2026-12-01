@@ -36,7 +36,7 @@ jobs:
       - run: npm run build
       - name: Stage opt-in model assets (not included in PWA precache)
         run: node scripts/stage-ml-model.mjs
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
