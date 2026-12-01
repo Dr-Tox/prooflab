@@ -86,7 +86,8 @@ export default function App() {
     revision = useRef(0),
     storageQueue = useRef(Promise.resolve()),
     storageRevision = useRef(0),
-    mlInFlight = useRef(false);
+    mlInFlight = useRef(false),
+    mlAttemptedRevision = useRef<number | null>(null);
   function invalidate() {
     ++revision.current;
     setAnalysisRevision(revision.current);
@@ -314,6 +315,7 @@ export default function App() {
     const current = revision.current;
     if (!text.trim() || mlInFlight.current) return;
     mlInFlight.current = true;
+    mlAttemptedRevision.current = current;
     setMlChecking(true);
     setMlIssues([]);
     setMlStatus(
@@ -333,17 +335,23 @@ export default function App() {
         `Local ML checked ${result.checked} sentences; ${result.issues.length} additional suggestions. Harper remains active.`,
       );
     } catch (error) {
-      if (current === revision.current) setMlStatus((error as Error).message);
+      if (current === revision.current) {
+        setMlStatus((error as Error).message);
+        setAutoMl(false);
+      }
     } finally {
       mlInFlight.current = false;
       setMlChecking(false);
     }
   }
   useEffect(() => {
-    if (!autoMl || !loaded || !text.trim() || busy || mlChecking) return;
+    if (
+      !autoMl || !loaded || !text.trim() || busy || mlChecking ||
+      mlAttemptedRevision.current === revision.current
+    ) return;
     const timer = window.setTimeout(() => void runLocalMl(), 1400);
     return () => window.clearTimeout(timer);
-  }, [autoMl, text, analysisRevision, busy, loaded]);
+  }, [autoMl, text, analysisRevision, busy, mlChecking, loaded]);
   function update(patch: Partial<Settings>) {
     setSettings((s) => ({ ...s, ...patch }));
   }
@@ -472,7 +480,7 @@ export default function App() {
           </div>
           <div className="workspace-controls">
             <button type="button" className="theme-toggle" aria-pressed={darkMode} onClick={() => setDarkMode((v) => !v)}>{darkMode ? "☀ Light theme" : "☾ Dark theme"}</button>
-            <button type="button" className="auto-ml-toggle" aria-pressed={autoMl} onClick={() => { setAutoMl((v) => !v); setMlStatus(""); }} aria-label={`Automatic local ML ${autoMl ? "on" : "off"}`}><span className={`ml-indicator ${autoMl ? "ml-on" : ""}`} aria-hidden="true" /> ML auto: {autoMl ? "ON" : "OFF"}</button>
+            <button type="button" className="auto-ml-toggle" aria-pressed={autoMl} onClick={() => { setAutoMl((v) => !v); setMlStatus(""); if (autoMl) setMlIssues([]); }} aria-label={`Automatic local ML ${autoMl ? "on" : "off"}`}><span className={`ml-indicator ${autoMl ? "ml-on" : ""}`} aria-hidden="true" /> ML auto: {autoMl ? "ON" : "OFF"}</button>
             <p className="proofreading-status" role="status">
               <span className="dot" />
               {enginePhase === "ready" && busy ? "Checking locally…" : status}
@@ -484,7 +492,7 @@ export default function App() {
               onClick={() => void runLocalMl()}
               title="Optional local ML: first use downloads about 130 MB of same-origin assets. Manuscripts never leave this device."
             >
-              {mlChecking ? "ML checking…" : "Check with local ML now"}
+              {mlChecking ? "ML checking…" : "Check with local ML"}
             </button>
             <span className="muted">ML optional · ~130 MB first use</span>
             {mlStatus && (
@@ -498,7 +506,7 @@ export default function App() {
               aria-controls="proofreading-panel"
               onClick={() => setFocusMode((value) => !value)}
             >
-              {focusMode ? "Exit focus" : "Focus mode"}
+              {focusMode ? "Show suggestions" : "Focus mode"}
             </button>
             <div className="mobile-switch" aria-label="Workspace view">
               <button
@@ -517,7 +525,6 @@ export default function App() {
               </button>
             </div>
           </div>
-          {focusMode && <button type="button" className="focus-exit" onClick={() => setFocusMode(false)}>✕ Exit focus <span>(Esc)</span></button>}
           <div
             className={`workspace ${focusMode ? "focus-mode" : ""} ${mobileReview ? "mobile-review" : ""}`}
           >
