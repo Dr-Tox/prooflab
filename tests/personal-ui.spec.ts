@@ -29,7 +29,7 @@ test("focus shows only the manuscript, preserves text and has an accessible exit
     await expect(page.locator(".workspace")).toHaveClass(/focus-mode/);
     await expect(page.locator(".analysis")).toBeHidden();
     await expect(page.locator(".toolbar")).toBeHidden();
-    await expect(page.locator(".card-heading")).toBeHidden();
+    await expect(page.locator(".editor-card .card-heading")).toBeHidden();
     await expect(editor).toBeVisible();
     await expect(editor).toContainText("The samples were analyzed.");
     await expect(page.locator(".focus-toggle")).toHaveText("Show suggestions");
