@@ -945,7 +945,7 @@ export default function App() {
           <section className="card management" aria-label="My Writing Style">
             <div className="card-heading"><div><h2>My Writing Style</h2><p>Teach ProofLab your preferred scientific phrasing with original → preferred pairs. Exact phrase matches only; no ML retraining. All examples stay on this device.</p></div><span className="count">{stylePairs.length} pairs</span></div>
             <div className="management-body style-library">
-              <form onSubmit={(e)=>{e.preventDefault();try{setStylePairs(v=>mergeStylePairs(v,[newStylePair(styleOriginal,stylePreferred,styleSection)]));setStyleOriginal("");setStylePreferred("");setNotice("Style example added locally.");}catch(err){setNotice((err as Error).message)}}}>
+              <form onSubmit={(e)=>{e.preventDefault();try{setStylePairs(mergeStylePairs(stylePairs,[newStylePair(styleOriginal,stylePreferred,styleSection)]));setStyleOriginal("");setStylePreferred("");setNotice("Style example added locally.");}catch(err){setNotice((err as Error).message)}}}>
                 <label>Original phrase<textarea aria-label="Original style phrase" value={styleOriginal} onChange={e=>setStyleOriginal(e.target.value)} maxLength={500} rows={3} required /></label>
                 <label>Preferred phrasing<textarea aria-label="Preferred style phrase" value={stylePreferred} onChange={e=>setStylePreferred(e.target.value)} maxLength={500} rows={3} required /></label>
                 <label>Applicable section <select aria-label="Style example section" value={styleSection} onChange={e=>setStyleSection(e.target.value as StyleSection)}>{(["All","Introduction","Methods","Results","Discussion"] as const).map(x=><option key={x}>{x}</option>)}</select></label>
