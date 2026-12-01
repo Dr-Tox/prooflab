@@ -27,7 +27,15 @@ import {
   type Settings,
 } from "./model";
 import { loadLocal, saveLocalState, readLocal, writeLocal } from "./storage";
-import { newStylePair, importStylePairs, mergeStylePairs, exportStylePairs, styleIssues, type StylePair, type StyleSection } from "./personalStyle";
+import {
+  newStylePair,
+  importStylePairs,
+  mergeStylePairs,
+  exportStylePairs,
+  styleIssues,
+  type StylePair,
+  type StyleSection,
+} from "./personalStyle";
 const categories: Category[] = [
   "Grammar",
   "Spelling",
@@ -152,7 +160,15 @@ export default function App() {
         if (Array.isArray(savedPairs)) {
           const verified: StylePair[] = [];
           for (const item of savedPairs.slice(0, 500)) {
-            try { verified.push({ ...newStylePair(item.original, item.preferred, item.section), id: item.id, enabled: item.enabled !== false }); } catch { /* Ignore invalid saved entries. */ }
+            try {
+              verified.push({
+                ...newStylePair(item.original, item.preferred, item.section),
+                id: item.id,
+                enabled: item.enabled !== false,
+              });
+            } catch {
+              /* Ignore invalid saved entries. */
+            }
           }
           setStylePairs(verified);
         }
@@ -392,11 +408,15 @@ export default function App() {
     setNewWord("");
   }
   const personalIssues = styleIssues(text, stylePairs, documentSection).filter(
-    (candidate) => ![...issues, ...mlIssues].some((existing) => candidate.start < existing.end && candidate.end > existing.start),
+    (candidate) =>
+      ![...issues, ...mlIssues].some(
+        (existing) =>
+          candidate.start < existing.end && candidate.end > existing.start,
+      ),
   );
-  const active = [...issues, ...mlIssues, ...personalIssues].sort((a,b) => a.start - b.start).filter(
-      (i) => !ignored.includes(i.id),
-    ),
+  const active = [...issues, ...mlIssues, ...personalIssues]
+      .sort((a, b) => a.start - b.start)
+      .filter((i) => !ignored.includes(i.id)),
     visible = active.filter((i) => filter === "All" || i.category === filter),
     chosen = active.find((i) => i.id === selected);
   const marks: React.ReactNode[] = [];
@@ -456,7 +476,13 @@ export default function App() {
           </button>
         </div>
         <nav aria-label="Main navigation">
-          {["Editor", "My Writing Style", "Dictionary", "Settings", "Privacy"].map((t) => (
+          {[
+            "Editor",
+            "My Writing Style",
+            "Dictionary",
+            "Settings",
+            "Privacy",
+          ].map((t) => (
             <button
               key={t}
               className={tab === t ? "nav-active" : ""}
@@ -469,9 +495,9 @@ export default function App() {
                   ? "✎ "
                   : t === "Dictionary"
                     ? "▧ "
-                  : t === "Settings"
-                    ? "⚙ "
-                    : "◈ "}
+                    : t === "Settings"
+                      ? "⚙ "
+                      : "◈ "}
               {t}
             </button>
           ))}
@@ -511,7 +537,28 @@ export default function App() {
             </label>
           </div>
           <div className="workspace-controls">
-            <label className="section-picker">Manuscript section <select aria-label="Manuscript section" value={documentSection} onChange={(e) => setDocumentSection(e.target.value as StyleSection)}>{(["All","Introduction","Methods","Results","Discussion"] as const).map(x=><option key={x}>{x}</option>)}</select></label>
+            <label className="section-picker">
+              Manuscript section{" "}
+              <select
+                aria-label="Manuscript section"
+                value={documentSection}
+                onChange={(e) =>
+                  setDocumentSection(e.target.value as StyleSection)
+                }
+              >
+                {(
+                  [
+                    "All",
+                    "Introduction",
+                    "Methods",
+                    "Results",
+                    "Discussion",
+                  ] as const
+                ).map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+            </label>
             <button
               type="button"
               className="theme-toggle"
@@ -943,25 +990,185 @@ export default function App() {
         </div>
         {tab === "My Writing Style" && (
           <section className="card management" aria-label="My Writing Style">
-            <div className="card-heading"><div><h2>My Writing Style</h2><p>Teach ProofLab your preferred scientific phrasing with original → preferred pairs. Exact phrase matches only; no ML retraining. All examples stay on this device.</p></div><span className="count">{stylePairs.length} pairs</span></div>
+            <div className="card-heading">
+              <div>
+                <h2>My Writing Style</h2>
+                <p>
+                  Teach ProofLab your preferred scientific phrasing with
+                  original → preferred pairs. Exact phrase matches only; no ML
+                  retraining. All examples stay on this device.
+                </p>
+              </div>
+              <span className="count">{stylePairs.length} pairs</span>
+            </div>
             <div className="management-body style-library">
-              <form onSubmit={(e)=>{e.preventDefault();try{setStylePairs(mergeStylePairs(stylePairs,[newStylePair(styleOriginal,stylePreferred,styleSection)]));setStyleOriginal("");setStylePreferred("");setNotice("Style example added locally.");}catch(err){setNotice((err as Error).message)}}}>
-                <label>Original phrase<textarea aria-label="Original style phrase" value={styleOriginal} onChange={e=>setStyleOriginal(e.target.value)} maxLength={500} rows={3} required /></label>
-                <label>Preferred phrasing<textarea aria-label="Preferred style phrase" value={stylePreferred} onChange={e=>setStylePreferred(e.target.value)} maxLength={500} rows={3} required /></label>
-                <label>Applicable section <select aria-label="Style example section" value={styleSection} onChange={e=>setStyleSection(e.target.value as StyleSection)}>{(["All","Introduction","Methods","Results","Discussion"] as const).map(x=><option key={x}>{x}</option>)}</select></label>
-                <button className="primary" type="submit">Add Style Example</button>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  try {
+                    setStylePairs(
+                      mergeStylePairs(stylePairs, [
+                        newStylePair(
+                          styleOriginal,
+                          stylePreferred,
+                          styleSection,
+                        ),
+                      ]),
+                    );
+                    setStyleOriginal("");
+                    setStylePreferred("");
+                    setNotice("Style example added locally.");
+                  } catch (err) {
+                    setNotice((err as Error).message);
+                  }
+                }}
+              >
+                <label>
+                  Original phrase
+                  <textarea
+                    aria-label="Original style phrase"
+                    value={styleOriginal}
+                    onChange={(e) => setStyleOriginal(e.target.value)}
+                    maxLength={500}
+                    rows={3}
+                    required
+                  />
+                </label>
+                <label>
+                  Preferred phrasing
+                  <textarea
+                    aria-label="Preferred style phrase"
+                    value={stylePreferred}
+                    onChange={(e) => setStylePreferred(e.target.value)}
+                    maxLength={500}
+                    rows={3}
+                    required
+                  />
+                </label>
+                <label>
+                  Applicable section{" "}
+                  <select
+                    aria-label="Style example section"
+                    value={styleSection}
+                    onChange={(e) =>
+                      setStyleSection(e.target.value as StyleSection)
+                    }
+                  >
+                    {(
+                      [
+                        "All",
+                        "Introduction",
+                        "Methods",
+                        "Results",
+                        "Discussion",
+                      ] as const
+                    ).map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                  </select>
+                </label>
+                <button className="primary" type="submit">
+                  Add Style Example
+                </button>
               </form>
               <div className="dictionary-tools">
-                <label className="file-button">Import CSV / JSON<input aria-label="Import style pairs" type="file" accept=".csv,.json" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>1_000_000)throw Error("Style file must be under 1 MB.");const incoming=importStylePairs(await file.text(),file.name.toLowerCase().endsWith(".json")?"json":"csv");const merged=mergeStylePairs(stylePairs,incoming);setStylePairs(merged);setNotice("Imported "+incoming.length+" style pairs; duplicates replaced.");}catch(err){setNotice((err as Error).message)}e.target.value=""}} /></label>
-                <button type="button" onClick={()=>download("prooflab-writing-style.csv",exportStylePairs(stylePairs,"csv"))}>Export CSV</button>
-                <button type="button" onClick={()=>download("prooflab-writing-style.json",exportStylePairs(stylePairs,"json"))}>Export JSON</button>
+                <label className="file-button">
+                  Import CSV / JSON
+                  <input
+                    aria-label="Import style pairs"
+                    type="file"
+                    accept=".csv,.json"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      try {
+                        if (file.size > 1_000_000)
+                          throw Error("Style file must be under 1 MB.");
+                        const incoming = importStylePairs(
+                          await file.text(),
+                          file.name.toLowerCase().endsWith(".json")
+                            ? "json"
+                            : "csv",
+                        );
+                        const merged = mergeStylePairs(stylePairs, incoming);
+                        setStylePairs(merged);
+                        setNotice(
+                          "Imported " +
+                            incoming.length +
+                            " style pairs; duplicates replaced.",
+                        );
+                      } catch (err) {
+                        setNotice((err as Error).message);
+                      }
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    download(
+                      "prooflab-writing-style.csv",
+                      exportStylePairs(stylePairs, "csv"),
+                    )
+                  }
+                >
+                  Export CSV
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    download(
+                      "prooflab-writing-style.json",
+                      exportStylePairs(stylePairs, "json"),
+                    )
+                  }
+                >
+                  Export JSON
+                </button>
               </div>
-              <p className="muted">Use the Manuscript section selector in Editor to apply section-specific preferences. Review each suggestion before accepting: style changes can alter scientific meaning.</p>
-              <div className="style-pairs">{stylePairs.map(pair=><div className="style-pair" key={pair.id}>
-                <label><input type="checkbox" checked={pair.enabled} onChange={e=>setStylePairs(v=>v.map(p=>p.id===pair.id?{...p,enabled:e.target.checked}:p))} /> Enabled · {pair.section}</label>
-                <p><strong>Original:</strong> {pair.original}</p><p><strong>Preferred:</strong> {pair.preferred}</p>
-                <button type="button" aria-label={"Remove style example "+pair.original} onClick={()=>setStylePairs(v=>v.filter(p=>p.id!==pair.id))}>Remove</button>
-              </div>)}</div>
+              <p className="muted">
+                Use the Manuscript section selector in Editor to apply
+                section-specific preferences. Review each suggestion before
+                accepting: style changes can alter scientific meaning.
+              </p>
+              <div className="style-pairs">
+                {stylePairs.map((pair) => (
+                  <div className="style-pair" key={pair.id}>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={pair.enabled}
+                        onChange={(e) =>
+                          setStylePairs((v) =>
+                            v.map((p) =>
+                              p.id === pair.id
+                                ? { ...p, enabled: e.target.checked }
+                                : p,
+                            ),
+                          )
+                        }
+                      />{" "}
+                      Enabled · {pair.section}
+                    </label>
+                    <p>
+                      <strong>Original:</strong> {pair.original}
+                    </p>
+                    <p>
+                      <strong>Preferred:</strong> {pair.preferred}
+                    </p>
+                    <button
+                      type="button"
+                      aria-label={"Remove style example " + pair.original}
+                      onClick={() =>
+                        setStylePairs((v) => v.filter((p) => p.id !== pair.id))
+                      }
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
         )}
